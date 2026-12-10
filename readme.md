@@ -1,46 +1,67 @@
-# SpeakEasy
-![text-sm.webp](/assets/text-sm.webp)
+# Speak Easy
 
+Speak Easy reads your PDFs aloud. Add a paper, a manual or a book, then listen anywhere, even with the screen locked.
 
-Speak Easy is an iOS application being developed using SwiftUI that will allow users to easily convert PDF documents into speech. With Speak Easy, you can select PDFs from your local device or reference PDFs from URLs and have them read aloud to you.
+![Speak Easy](/assets/text-sm.webp)
 
 ## Features
 
-- **PDF Selection**: Choose PDF files from your local device or reference PDFs from URLs.
-- **Text-to-Speech**: Convert the contents of PDF documents into speech.
-- **Customization**: Customize the reading speed, voice, and other speech settings.
-- **Accessibility**: Improve accessibility by enabling users to listen to PDF content rather than read it visually.
-- **Offline Support**: PDFs can be stored locally for offline access and speech conversion.
-
-## Getting Started
-
-To get started with Speak Easy, follow these steps:
-
-1. **Download and Install**: Download Speak Easy from the App Store and install it on your iOS device. (coming soon)
-2. **Launch the App**: Open the Speak Easy app on your device.
-3. **Select PDF**: Choose a PDF document by either selecting it from your local device or providing a URL to reference it.
-4. **Convert to Speech**: Once the PDF is selected, initiate the text-to-speech conversion to listen to the contents of the PDF document.
+- **Add PDFs** from the Files app, from a web link, or from any app's Share sheet ("Open in Speak Easy"). Every PDF is kept on the device, so listening works offline.
+- **Listen view**: the page's text as sentences, with the spoken word highlighted and the view following along. Tap any sentence to read from there.
+- **Page view**: the PDF itself, with the sentence being read highlighted on the page.
+- **Reads like a person would**: lines rejoined, hyphenated words mended, page numbers skipped, and citation markers such as `[4]` left out (optional).
+- **Player**: skip by sentence, jump to any page, speeds from 0.5× to 3×, and a sleep timer (minutes or end of page).
+- **Keeps listening in the background**, with lock screen and Control Center controls, and pauses for calls or when headphones are unplugged.
+- **Remembers your place** in every document, shown as progress in the library.
+- **Voices**: picks a voice that matches each document's language, or choose any installed voice, including Enhanced and Premium ones.
 
 ## Requirements
 
-- iOS 17.0+
-- Compatible with iPhone and iPad
+- iOS 17.0 or later, iPhone and iPad
+- Xcode 26 or later to build
 
-## Technologies Used
+## Building
 
-- SwiftUI
-- AVFoundation for text-to-speech conversion
-- URLSession for fetching PDFs from URLs
-- Core Data for local storage of PDF documents
+The Xcode project is generated from `SpeakEasy/project.yml` with [XcodeGen](https://github.com/yonaskolb/XcodeGen):
+
+```sh
+cd SpeakEasy
+xcodegen generate
+open SpeakEasy.xcodeproj
+```
+
+The app has no third-party dependencies.
+
+## Tests
+
+```sh
+cd SpeakEasy
+xcodebuild -project SpeakEasy.xcodeproj -scheme SpeakEasy \
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro' test
+```
+
+- `SpeakEasyTests`: text cleaning, sentence splitting, text alignment, link checks, storage and settings (Swift Testing).
+- `SpeakEasyUITests`: the empty library, reading and pausing in both reader modes.
+- `ScreenshotUITests` captures the App Store screenshots from sample documents. It runs only when
+  `TEST_RUNNER_SPEAKEASY_SCREENSHOT_DIR=/some/folder` is passed to `xcodebuild`.
+
+## How it is built
+
+| Folder | What it holds |
+|---|---|
+| `App/` | App entry point; sample documents for tests (debug builds only) |
+| `Library/` | The SwiftData model, file storage, downloads and imports |
+| `Speech/` | Text cleaning, sentence splitting, voices, and `SpeechController`, which drives AVSpeechSynthesizer, the audio session, Now Playing and the sleep timer |
+| `Views/` | SwiftUI screens: library, reader (Listen and Page), player, settings |
+
+## Privacy
+
+Speak Easy collects no data. PDFs stay on your device; the app only goes online to download a PDF from a link you enter.
 
 ## Feedback
 
-This was a sprint project; it took me less than a few days to conceptualize and code into existence. I made it to help me in my studies with reading some computer science papers while on the move. I'm always open to improving existing work and would love to hear your feedback. If you have any suggestions, feature requests, or encounter any issues while using the app, please don't hesitate to contact me at [kod3000@gmail.com](mailto:kod3000@gmail.com).
-
-## Contribution
-
-All contributions very welcome! I opened source this project in hopes to help others get a baseline on how to get an app up and running on iOS. I hope its useful, and if you want to add feel free to fork away. And remember, contribution is not only PRs and code, but any help with docs or helping other developers to solve issues are very appreciated! Thanks in advance!
+Questions, ideas or problems: [kod3000@gmail.com](mailto:kod3000@gmail.com), or the support page at https://apps.kod.systems/app/speakeasy/support.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+MIT. See [LICENSE](LICENSE).
