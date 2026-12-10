@@ -60,7 +60,7 @@ Speak Easy collects no data. PDFs stay on your device; the app only goes online 
 
 ## Feedback
 
-Questions, ideas or problems: [kod3000@gmail.com](mailto:kod3000@gmail.com), or the support page at https://apps.kod.systems/app/speakeasy/support.
+Questions, ideas or problems: [hi@kod.systems](mailto:hi@kod.systems), or the support page at https://apps.kod.systems/app/speakeasy/support.
 
 ## License
 
